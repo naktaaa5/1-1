@@ -172,38 +172,35 @@ blockquote.voice p{margin:0 0 8px;font-size:16.5px;font-weight:600;color:var(--i
 .mo-eb{font-size:12px;letter-spacing:.12em;color:var(--sub);font-weight:600;text-transform:uppercase}
 .mo-t{font-size:19px;font-weight:700;letter-spacing:-.025em;margin:2px 0 14px;line-height:1.4}
 .mo-stage{position:relative;background:#fff;border:1px solid var(--line);overflow:hidden}
-.mo-cap{min-height:26px;font-weight:650;font-size:16px;letter-spacing:-.02em;margin:0 auto 14px;line-height:1.55;text-align:center;max-width:560px}
-.mo-cap span{background:linear-gradient(transparent 60%,var(--lime) 60%,var(--lime) 92%,transparent 92%)}
+.mo-cap{position:absolute;left:14px;right:14px;bottom:14px;margin:0;text-align:center;font-size:14px;font-weight:600;letter-spacing:-.015em;line-height:1.45;color:var(--ink)}
 .mo-lab{position:absolute;font-size:12px;color:var(--sub);letter-spacing:.04em;line-height:1.4}
 /* 포지셔닝 */
-#moA .mo-stage{height:230px}
-.mo-head{left:22px;top:14px}
-.mo-mind{position:absolute;left:14px;right:128px;top:40px;bottom:46px;border:1.5px dashed var(--faint);border-radius:18px;transition:border-color .3s}
-.mo-slots{position:absolute;left:28px;right:142px;top:78px;display:flex;gap:8px}
+#moA .mo-stage{height:300px}
+.mo-head{left:0;right:0;top:14px;text-align:center}
+.mo-mind{position:absolute;left:24px;right:24px;top:112px;height:104px;border:1.5px dashed var(--faint);border-radius:18px;transition:border-color .3s}
+.mo-slots{position:absolute;left:40px;right:40px;top:132px;display:flex;gap:8px}
 .mo-slot{flex:1;height:64px;border:1.5px solid var(--ink);display:grid;place-items:center;font-size:14px;font-weight:600;background:#fff;transition:transform .7s cubic-bezier(.5,0,.2,1),opacity .7s}
-.mo-new{position:absolute;top:78px;right:-140px;width:100px;height:64px;background:var(--lime);border:1.5px solid var(--ink);display:grid;place-items:center;font-weight:700;font-size:14px;transition:right .8s cubic-bezier(.5,0,.2,1),transform .8s cubic-bezier(.5,0,.2,1),width .8s}
-#moA[data-s="1"] .mo-new,#moA[data-s="2"] .mo-new,#moA[data-s="3"] .mo-new,#moA[data-s="4"] .mo-new{right:14px}
+.mo-new{position:absolute;top:-80px;left:0;width:90px;height:64px;background:var(--lime);border:1.5px solid var(--ink);display:grid;place-items:center;font-weight:700;font-size:14px;z-index:2;transition:top .8s cubic-bezier(.5,0,.2,1)}
+#moA[data-s="1"] .mo-new,#moA[data-s="2"] .mo-new,#moA[data-s="3"] .mo-new{top:40px}
+#moA[data-s="4"] .mo-new{top:132px}
 #moA[data-s="2"] .mo-new{animation:moShake .45s 2}
 #moA[data-s="2"] .mo-mind{border-color:var(--ink)}
-#moA[data-s="3"] .mo-slot.out,#moA[data-s="4"] .mo-slot.out{transform:translateY(120px) rotate(8deg);opacity:0}
-.mo-foot{left:22px;right:14px;bottom:12px;opacity:0;transition:opacity .4s}
-#moA[data-s="4"] .mo-foot{opacity:1}
+#moA[data-s="3"] .mo-slot.out,#moA[data-s="4"] .mo-slot.out{transform:translateY(130px) rotate(8deg);opacity:0}
 @keyframes moShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(4px)}}
 /* 퍼널 */
-#moB .mo-stage{height:360px}
+#moB .mo-stage{height:400px}
 .mo-fun{position:absolute;left:4%;top:16px;width:52%;height:320px}
 .mo-fun svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .mo-fl{position:absolute;left:0;width:100%;text-align:center;font-size:13px;font-weight:700;pointer-events:none}
 .mo-fl.a{top:14%}.mo-fl.b{top:50%}.mo-fl.c{top:81%}
 .mo-d{position:absolute;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:var(--ink);opacity:0}
-.mo-side{position:absolute;left:58%;right:3%}
+.mo-side{position:absolute;left:58%;right:3%;text-align:center}
 .mo-side .k{font-size:13.5px;font-weight:700;letter-spacing:-.02em}
-.mo-side .k i{font-style:normal;background:var(--lime);padding:0 5px}
+.mo-side .k i{font-style:normal;background:var(--ink);color:#fff;padding:1px 7px}
 .mo-side .q{font-size:12.5px;color:var(--body);line-height:1.5}
 .mo-tick{position:absolute;height:0;border-top:1.5px solid var(--ink)}
 @media (max-width:640px){
-  .mo-slot{font-size:12px}.mo-new{width:78px;font-size:12px}
-  .mo-mind{right:104px}.mo-slots{right:116px}
+  .mo-slot{font-size:12px}.mo-new{font-size:12px}
   .mo-fun{width:56%}.mo-side{left:62%}.mo-side .k{font-size:12px}.mo-side .q{font-size:11px}
 }
 @media (prefers-reduced-motion:reduce){.mo *{transition:none!important;animation:none!important}}
@@ -227,13 +224,12 @@ blockquote.voice p{margin:0 0 8px;font-size:16.5px;font-weight:600;color:var(--i
 <p>하지만 한 사람이 실제로 스마트폰에 까는 앱은 수십 개에서 100개 안팎입니다. 새로운 앱이 아무리 많이 생겨나도, 안 쓰는 앱은 삭제하며 내 휴대폰에 새로 자리를 얻는 앱은 손에 꼽을 정도예요. 새 앱이 그 자리에 들어가면서 이미 있던 앱 하나를 밀어내게 되는 겁니다.</p>
 <p><strong>사람들은 새로운 것을 찾지 않습니다. 이미 쓰고 있는 것을 더 나은 것으로 바꿀 뿐인 겁니다.</strong> 그래서 물어야 할 것은 「무뮤리가 얼마나 새로운가」가 아니라 <strong>「사는 사람이 지금 쓰고 있는 무엇을 누크온으로 바꾸는가」</strong>입니다. 이것이 포지셔닝입니다.</p>
 <figure class="mo" id="moA" data-s="0" aria-label="포지셔닝 개념 그림">
-<figcaption class="mo-cap"><span data-cap>포지셔닝은 「무엇을 대신할지」를 정하는 일입니다.</span></figcaption>
 <div class="mo-stage">
   <div class="mo-lab mo-head">어떤 문제를 풀 때, 고객이 떠올리는 것들</div>
   <div class="mo-mind"></div>
   <div class="mo-slots"><div class="mo-slot">A</div><div class="mo-slot out">B</div><div class="mo-slot">C</div><div class="mo-slot">D</div></div>
   <div class="mo-new">새 제품</div>
-  <div class="mo-lab mo-foot">B를 밀어내고 그 자리에 섰다 → 이 제품의 포지션은 「B 대신」</div>
+  <div class="mo-cap" data-cap>포지셔닝은 「무엇을 대신할지」를 정하는 일입니다.</div>
 </div>
 </figure>
 <p>누크온은 그 답이 둘로 갈립니다. 옷으로 보이면 지금 입는 플리스와 외투를 대신하고, 아이를 안는 도구로 보이면 지금 쓰는 슬링·이동가방·유모차, 그리고 맨팔로 안는 일을 대신합니다.</p>
@@ -319,7 +315,6 @@ blockquote.voice p{margin:0 0 8px;font-size:16.5px;font-weight:600;color:var(--i
 <p>목련님이 누크온을 입고 포켓에 인형을 넣은 채 움직이는 모습을 휴대폰으로 찍습니다. 그다음 힉스필드의 Genjutsu처럼 찍은 영상의 동작은 그대로 두고 강아지·배경·사람만 바꿔 주는 기능으로 장면을 만들 수 있습니다.</p>
 <p>실제 옷의 핏과 포켓의 모양은 그대로 살리면서, 아이가 없어도 다양한 아이와 장소를 보여 줄 수 있습니다. 어떤 기능이 지금 가장 잘 되는지는 AI에게 직접 찾아보게 하시는 것도 방법입니다.</p>
 <figure class="mo" id="moB" aria-label="퍼널 개념 그림">
-<figcaption class="mo-cap"><span data-cap>사게 만드는 것은 새로움이 아니라 「대신할 이유」입니다.</span></figcaption>
 <div class="mo-stage" id="moBst">
   <div class="mo-fun" id="moFun">
     <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
@@ -332,6 +327,7 @@ blockquote.voice p{margin:0 0 8px;font-size:16.5px;font-weight:600;color:var(--i
   <div class="mo-tick t1"></div><div class="mo-tick t2"></div>
   <div class="mo-side s1"><div class="k"><i>새로움</i></div><div class="q">「이런 것도 있어?」가<br>멈춰 세운다</div></div>
   <div class="mo-side s2"><div class="k"><i>대신할 이유</i></div><div class="q">「이게 더 낫다」가<br>사게 한다</div></div>
+  <div class="mo-cap" data-cap>사게 만드는 것은 새로움이 아니라 「대신할 이유」입니다.</div>
 </div>
 </figure>
 <p>관심을 여는 영상과 구매를 만드는 영상은 다를 수 있습니다. 「진짜 플리스인 줄 아셨죠?」처럼 「옷인데 강아지가 들어가네?」로 멈춰 세우는 영상은 관심을 여는 데 강합니다. 그다음에는 앞 장의 순서대로, 낑낑대던 아이가 편안해지는 장면이 사는 이유를 만들어 줍니다.</p>
@@ -493,8 +489,10 @@ addEventListener('pagehide',function(){if(sent)return;sent=true;send(Date.now()-
   var A = document.getElementById('moA');
   if (A){
     var nb = A.querySelector('.mo-new'), out = A.querySelector('.mo-slot.out'), slots = A.querySelector('.mo-slots');
-    var reset = function(){ nb.style.transition='none'; nb.style.transform=''; nb.style.width=''; A.dataset.s='0'; nb.offsetWidth; nb.style.transition=''; };
-    var settle = function(){ A.dataset.s='4'; var dx = (slots.offsetLeft + out.offsetLeft) - (nb.offsetParent.clientWidth - 14 - out.offsetWidth); nb.style.width = out.offsetWidth + 'px'; nb.style.transform = 'translateX(' + dx + 'px)'; };
+    var fit = function(){ nb.style.left = (slots.offsetLeft + out.offsetLeft) + 'px'; nb.style.width = out.offsetWidth + 'px'; };
+    var reset = function(){ nb.style.transition='none'; A.dataset.s='0'; fit(); nb.offsetWidth; nb.style.transition=''; };
+    var settle = function(){ fit(); A.dataset.s='4'; };
+    addEventListener('resize', fit);
     loop(A, [
       {t:0,    f:reset, c:'고객의 머릿속에는 이미 떠올리는 것들이 있습니다.'},
       {t:1100, f:function(){A.dataset.s='1'}, c:'새 제품이 그 안에 들어가려 합니다.'},
