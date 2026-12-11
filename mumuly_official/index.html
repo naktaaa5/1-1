@@ -188,20 +188,21 @@ blockquote.voice p{margin:0 0 8px;font-size:16.5px;font-weight:600;color:var(--i
 #moA[data-s="3"] .mo-slot.out,#moA[data-s="4"] .mo-slot.out{transform:translateY(130px) rotate(8deg);opacity:0}
 @keyframes moShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(4px)}}
 /* 퍼널 */
-#moB .mo-stage{height:400px}
-.mo-fun{position:absolute;left:4%;top:16px;width:52%;height:320px}
+#moB .mo-stage{height:352px}
+.mo-grp{position:absolute;top:0;bottom:0;left:50%;transform:translateX(-50%);width:min(460px,94%)}
+.mo-fun{position:absolute;left:0;top:16px;width:56%;height:320px}
 .mo-fun svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .mo-fl{position:absolute;left:0;width:100%;text-align:center;font-size:13px;font-weight:700;pointer-events:none}
 .mo-fl.a{top:14%}.mo-fl.b{top:50%}.mo-fl.c{top:81%}
 .mo-d{position:absolute;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:var(--ink);opacity:0}
-.mo-side{position:absolute;left:58%;right:3%;text-align:center}
+.mo-side{position:absolute;left:66%;right:0;text-align:center}
 .mo-side .k{font-size:13.5px;font-weight:700;letter-spacing:-.02em}
 .mo-side .k i{font-style:normal;background:var(--ink);color:#fff;padding:1px 7px}
 .mo-side .q{font-size:12.5px;color:var(--body);line-height:1.5}
 .mo-tick{position:absolute;height:0;border-top:1.5px solid var(--ink)}
 @media (max-width:640px){
   .mo-slot{font-size:12px}.mo-new{font-size:12px}
-  .mo-fun{width:56%}.mo-side{left:62%}.mo-side .k{font-size:12px}.mo-side .q{font-size:11px}
+  .mo-side .k{font-size:12px}.mo-side .q{font-size:11px}
 }
 @media (prefers-reduced-motion:reduce){.mo *{transition:none!important;animation:none!important}}
 </style>
@@ -315,7 +316,7 @@ blockquote.voice p{margin:0 0 8px;font-size:16.5px;font-weight:600;color:var(--i
 <p>목련님이 누크온을 입고 포켓에 인형을 넣은 채 움직이는 모습을 휴대폰으로 찍습니다. 그다음 힉스필드의 Genjutsu처럼 찍은 영상의 동작은 그대로 두고 강아지·배경·사람만 바꿔 주는 기능으로 장면을 만들 수 있습니다.</p>
 <p>실제 옷의 핏과 포켓의 모양은 그대로 살리면서, 아이가 없어도 다양한 아이와 장소를 보여 줄 수 있습니다. 어떤 기능이 지금 가장 잘 되는지는 AI에게 직접 찾아보게 하시는 것도 방법입니다.</p>
 <figure class="mo" id="moB" aria-label="퍼널 개념 그림">
-<div class="mo-stage" id="moBst">
+<div class="mo-stage" id="moBst"><div class="mo-grp" id="moGrp">
   <div class="mo-fun" id="moFun">
     <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
       <polygon points="2,2 98,2 80,38 20,38" fill="#ffffff" stroke="#141414" stroke-width="0.6" vector-effect="non-scaling-stroke"/>
@@ -327,8 +328,7 @@ blockquote.voice p{margin:0 0 8px;font-size:16.5px;font-weight:600;color:var(--i
   <div class="mo-tick t1"></div><div class="mo-tick t2"></div>
   <div class="mo-side s1"><div class="k"><i>새로움</i></div><div class="q">「이런 것도 있어?」가<br>멈춰 세운다</div></div>
   <div class="mo-side s2"><div class="k"><i>대신할 이유</i></div><div class="q">「이게 더 낫다」가<br>사게 한다</div></div>
-  <div class="mo-cap" data-cap>사게 만드는 것은 새로움이 아니라 「대신할 이유」입니다.</div>
-</div>
+</div></div>
 </figure>
 <p>관심을 여는 영상과 구매를 만드는 영상은 다를 수 있습니다. 「진짜 플리스인 줄 아셨죠?」처럼 「옷인데 강아지가 들어가네?」로 멈춰 세우는 영상은 관심을 여는 데 강합니다. 그다음에는 앞 장의 순서대로, 낑낑대던 아이가 편안해지는 장면이 사는 이유를 만들어 줍니다.</p>
 </section></div>
@@ -503,13 +503,13 @@ addEventListener('pagehide',function(){if(sent)return;sent=true;send(Date.now()-
   }
   var B = document.getElementById('moB');
   if (B){
-    var fun = document.getElementById('moFun'), st = document.getElementById('moBst');
+    var fun = document.getElementById('moFun'), st = document.getElementById('moGrp');
     var edge = function(y){ var pts=[[2,2,98],[38,20,80],[70,36,64],[98,42,58]];
       for (var i=0;i<3;i++){ var P=pts[i],Q=pts[i+1]; if (y<=Q[0]){ var k=(y-P[0])/(Q[0]-P[0]); return [P[1]+(Q[1]-P[1])*k, P[2]+(Q[2]-P[2])*k]; } } return [42,58]; };
     var ticks = function(){ var f = fun.getBoundingClientRect(), s = st.getBoundingClientRect();
       [['t1',38,'s1'],['t2',70,'s2']].forEach(function(p){ var t = st.querySelector('.'+p[0]), e = edge(p[1]);
         var x0 = f.left - s.left + f.width*e[1]/100 + 6, y = f.top - s.top + f.height*p[1]/100;
-        t.style.left = x0+'px'; t.style.top = y+'px'; t.style.width = Math.max(10, s.width*0.575 - x0 - 6)+'px';
+        t.style.left = x0+'px'; t.style.top = y+'px'; var sd = st.querySelector('.'+p[2]).getBoundingClientRect(); t.style.width = Math.max(10, sd.left - s.left - x0 - 4)+'px';
         st.querySelector('.'+p[2]).style.top = (y - 22)+'px'; }); };
     ticks(); addEventListener('resize', ticks);
     var anims = [];
@@ -528,11 +528,6 @@ addEventListener('pagehide',function(){if(sent)return;sent=true;send(Date.now()-
         ], {duration:4200, delay:(i*130)%4200, iterations:Infinity, easing:'ease-in'})); } };
     var stopDots = function(){ anims.forEach(function(a){ a.cancel(); a.effect.target.remove(); }); anims = []; };
     new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting && !reduce) startDots(); else stopDots(); }); }, {threshold:.2}).observe(B);
-    loop(B, [
-      {t:0,    f:function(){}, c:'많은 사람에게 보입니다.'},
-      {t:2400, f:function(){}, c:'「이런 것도 있어?」 — 새로움이 사람을 멈춰 세웁니다.'},
-      {t:5200, f:function(){}, c:'하지만 구매까지 통과시키는 것은 「대신할 이유」입니다.'}
-    ], 8400);
   }
 })();
 </script>
