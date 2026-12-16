@@ -301,7 +301,6 @@ dialog.lb button{position:fixed;top:max(10px,env(safe-area-inset-top));right:12p
 :root{--space-paragraph:16px;--space-list:6px;--space-subsection:72px}
 .chapter p{margin-bottom:var(--space-paragraph)}.chapter li{margin:var(--space-list) 0}.chapter h3{margin-top:var(--space-subsection)}
 .chapter .stage-box{box-sizing:border-box;width:100%;min-width:0}
-
 @media(max-width:600px){:root{--space-subsection:48px}}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .hero{min-height:auto}.hmain{padding:120px 0 104px}
@@ -354,7 +353,6 @@ figure.shot{max-width:560px;margin:26px 0 30px}figure.shot.p{max-width:320px}
  .ctoc{columns:1}
  .copy{padding:20px 18px 6px}.copy h4{font-size:18px}.ex p{font-size:18px}
  .tk{grid-template-columns:minmax(0,1fr);gap:2px}.tk span{padding-top:6px}
-
  figure.shot.p{max-width:260px}
 }
 /* ===== 장유선 리포트 전용 ===== */
@@ -367,24 +365,40 @@ h3 .stepn{display:block;font-size:12px;letter-spacing:.12em;color:var(--sub);fon
 .stage-box dt.done{color:var(--ink)}
 .stage-box dd{margin:4px 0 0;color:var(--body);line-height:1.75}
 .stage-box dd.done{padding:10px 14px;background:rgba(223,240,0,.16);box-shadow:inset 3px 0 0 var(--lime);color:var(--ink);margin-top:6px}
-
 .yu{max-width:720px;background:white;border:1px solid var(--line);border-top:2px solid var(--ink);margin:26px 0 32px;padding:24px;line-height:1.5}
 .yu figcaption{font-size:21px;font-weight:750;color:var(--ink);margin:0 0 20px;line-height:1.4;letter-spacing:-.025em}
-.pair,.switch,.items{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.pair>div,.items>div{background:var(--field);padding:18px;display:grid;align-content:start;gap:8px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pair>div{background:var(--field);padding:18px;display:grid;align-content:start;gap:8px}
 .pair b{font-size:15px}.pair span,.yu small,.chapter p.ynote{font-size:14px;color:#585850}
 .pair strong{font-size:19px;line-height:1.45;letter-spacing:-.025em}
 .yu mark{background:linear-gradient(transparent 54%,var(--lime) 54% 96%,transparent 96%);color:inherit}
 .yu i{display:inline-block;width:17px;height:17px;border-radius:50%;border:1px solid #0002;background:#898986;vertical-align:-2px;margin-right:6px}
-.story .pair>div+div i:first-child,.items>div:nth-child(2) i{background:#fffcf0}
-.story .pair i+i,.items>div:last-child i{background:#191918}
-.yu>small{display:block;margin-top:14px}.switch{margin-bottom:16px;grid-template-columns:repeat(3,1fr);gap:5px}
-.switch button{background:white;border:1px solid #aaa99f;color:var(--ink);padding:12px 4px;font:inherit;font-size:15px;font-weight:650;cursor:pointer;border-radius:5px}
-.switch button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
-.items{grid-template-columns:repeat(3,1fr)}.items>div{justify-items:center;gap:5px;padding:15px 2px;font-size:15px;font-weight:650}
-.items i{margin:0;width:25px;height:25px}.items small{padding:2px 10px;border-radius:4px}
-.calc:not(.now) .items>div:first-child small,.all .items small{background:var(--lime);color:var(--ink)}
-.calc output{display:block;min-height:3em;font-size:18px;margin-top:16px;font-weight:700}
+.story .pair>div+div i:first-child{background:#fffcf0}
+.story .pair i+i{background:#191918}
+
+.yu>small{display:block;margin-top:14px}
+.legacy{padding:22px 0 0;background:none;border:0}
+.paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.path{display:grid;grid-template-rows:subgrid;grid-row:span 5;background:white;border:1px solid var(--line)}
+.path>strong{background:var(--ink);padding:14px 18px;color:white;font-size:18px}
+.path:last-child>strong{background:var(--lime);color:var(--ink)}
+.path>div{padding:14px 0;margin:0 18px;border-bottom:1px solid var(--line)}
+.path>div:last-child{border:0}
+.path b{display:block;color:#62625b;font-size:13px;margin-bottom:4px}
+.path span{font-size:16px;line-height:1.55}
+.closing{margin-top:42px;border-top:1px solid var(--line);padding-top:28px}
+@media(max-width:660px){
+.paths{grid-template-columns:1fr;gap:0;border:1px solid var(--line);background:white}
+.path{display:contents}
+.path>strong{grid-row:1;padding:10px 12px;font-size:15px}
+.paths{grid-template-columns:1fr 1fr}
+.path>div{grid-row:auto;margin:0;padding:12px}
+.path>div:nth-child(2){grid-row:2}.path>div:nth-child(3){grid-row:3}.path>div:nth-child(4){grid-row:4}.path>div:nth-child(5){grid-row:5}
+.path:first-child>div{border-right:1px solid var(--line)}
+.path span{font-size:14px;line-height:1.45;display:block}
+.path b{font-size:12px;letter-spacing:-.03em}
+}
+
 .models tbody tr:last-child td{background:#f5f9cf;font-weight:650;color:var(--ink)}
 .models th,.models td{letter-spacing:0;padding:14px 10px;line-height:1.48;vertical-align:middle}
 .models th{color:#565650;font-size:13px}
@@ -392,8 +406,7 @@ h3 .stepn{display:block;font-size:12px;letter-spacing:.12em;color:var(--sub);fon
 @media(min-width:761px){.models{table-layout:fixed}}
 @media(max-width:760px){
  .hero .hq{font-size:18px}.yu{padding:18px 14px}.yu figcaption{font-size:19px}
- .pair{grid-template-columns:1fr}.pair>div{padding:14px;gap:4px}.items{gap:5px}.pair strong,.calc output{font-size:17px}
- .switch button,.items>div{font-size:14px}
+ .pair{grid-template-columns:1fr}.pair>div{padding:14px;gap:4px}.pair strong{font-size:17px}
  .models.stack,.models.stack tbody{display:block}.models.stack thead{display:none}
  .models.stack tr{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--ink);padding:0;margin:0 0 14px}
  .models.stack td{display:block;padding:9px 12px;font-size:14px;border:0}
@@ -403,10 +416,8 @@ h3 .stepn{display:block;font-size:12px;letter-spacing:.12em;color:var(--sub);fon
 }
 @media(prefers-reduced-motion:no-preference){
  @keyframes point{from{transform:translateY(5px)}to{transform:translateY(0)}}
- .yu.seen .pair>div+div,.calc.all .items>div+div i{animation:point .38s ease-out}
- .items small,.switch button{transition:background-color .22s,color .22s}
+ .yu.seen .pair>div+div{animation:point .38s ease-out}
 }
-
 </style>
 </head>
 <body>
@@ -423,33 +434,35 @@ h3 .stepn{display:block;font-size:12px;letter-spacing:.12em;color:var(--sub);fon
 <p class="lead">상담을 신청하셨을 때는 커넘을 그만두고 다른 수입을 찾고 싶다고 하셨습니다. 상담이 끝날 무렵에는 지금까지 모은 팔로워가 있으니 커넘을 1년 정도 더 해보겠다고 하셨고요. <strong>그 1년 동안 무엇이 달라져야 유선님도 안심하고 이 일을 계속할 수 있을까요?</strong></p>
   </div>
  </div>
- <div class="ctoc-w"><div class="hwho">코멜<br>장유선님 · 커넘<br>2026년 12월 14일</div><div><div class="eb">목차</div><ol class="ctoc"><li><a href="#c1"><span>01</span>현재 수익 구조</a></li><li><a href="#c2"><span>02</span>유선님이 입으려고 만든 옷을 고객이 기다리는 이유</a></li><li><a href="#c3"><span>03</span>수익화 모델별 비교</a></li><li><a href="#c4"><span>04</span>커넘을 통해 만들어갈 수익 구조</a></li><li><a href="#c5"><span>05</span>먼저 바꿀 두 가지</a></li></ol></div></div>
+ <div class="ctoc-w"><div class="hwho">코멜<br>장유선님 · 커넘<br>2026년 12월 14일</div><div><div class="eb">목차</div><ol class="ctoc"><li><a href="#c1"><span>01</span>1,000벌을 팔고 나면 무엇이 남을까요?</a></li><li><a href="#c2"><span>02</span>유선님이 입으려고 만든 옷을 고객이 기다리는 이유</a></li><li><a href="#c3"><span>03</span>수익화 모델별 비교</a></li><li><a href="#c4"><span>04</span>커넘을 통해 만들어갈 수익 구조</a></li><li><a href="#c5"><span>05</span>먼저 바꿀 두 가지</a></li></ol></div></div>
 </div></header>
 </div>
-<nav class="toc" aria-label="목차"><div class="scroll"><a href="#c1">현재 수익 구조</a><a href="#c2">기다리는 이유</a><a href="#c3">모델별 비교</a><a href="#c4">커넘의 수익 구조</a><a href="#c5">먼저 바꿀 두 가지</a></div></nav>
+<nav class="toc" aria-label="목차"><div class="scroll"><a href="#c1">1,000벌을 판 뒤</a><a href="#c2">기다리는 이유</a><a href="#c3">모델별 비교</a><a href="#c4">커넘의 수익 구조</a><a href="#c5">먼저 바꿀 두 가지</a></div></nav>
 <div class="wrap"><main>
-<section id="c1" class="band sec"><aside class="side"><div class="sticky"><div class="bigno">01</div><div class="eyebrow">Chapter</div></div></aside><div class="in chapter"><div class="shead"><h2>현재 수익 구조</h2></div>
-<p>유선님은 “저 정도에 12만 정도는 얼마 정도 벌어야 돼요, 보통?”이라고 물으셨습니다. 팔로워가 12만 명까지 빠르게 늘었는데도 매번 소개할 옷을 새로 찾고 촬영해야 한다면, 지금의 수입을 얼마나 오래 유지할 수 있을지 걱정되실 겁니다.</p><p>같은 시간에 릴스 한 편을 만들어도 어떤 옷을 소개했느냐에 따라 유선님이 받는 돈이 달라집니다. 두 영상에서 각각 한 벌씩 더 팔렸다고 가정해 보겠습니다.</p>
-<figure class="yu" aria-label="현재 판매처별 개인 수입 비교"><figcaption>한 벌 더 팔리면 유선님의 수입도 늘어날까요?</figcaption>
-<div class="pair">
-<div><b>쿠팡 제휴 상품</b><span>내 링크로 판매 실적 인정</span><strong><mark>제휴 수수료가 생깁니다</mark></strong></div>
-<div><b>커넘 제작 상품</b><span>커넘의 매출 증가</span><strong>월급은 그대로입니다</strong></div>
-</div></figure><p>쿠팡 파트너스에서 40만~200만 원을 정산받았다고 적어주셨습니다. 커넘에서는 월급을 받고 계시지만, 유선님 계정에서 판매가 늘어도 별도 정산은 없습니다. <strong class="hl-blue">회사에 가장 도움이 되는 옷과 당장 유선님 수입을 늘려주는 옷이 다를 수 있습니다.</strong></p><p>그렇다면 개인 수입이 바로 생기는 제휴 상품을 더 많이 소개하면 어떨까요? 유선님이 신청서에서 말씀하신 한 가지 어려움이 있습니다.</p>
-<blockquote class="qt">ZVZO, 지그재그, 에이블리, 29CM 등 판매 커미션 받는 수익화는 66사이즈는 맞는 사이즈가 진짜 없어요. 제가 또 키가 작으니까 한정적, 판매 금액이 높아서 그런지 수익화로는 어렵더라고요. 반면 커넘에서 제가 입으려고 만든 제품들이 릴스에서 반응도 좋고, 판매로도 자연스럽게 연결되더라구요</blockquote>
+<section id="c1" class="band sec"><aside class="side"><div class="sticky"><div class="bigno">01</div><div class="eyebrow">Chapter</div></div></aside><div class="in chapter"><div class="shead"><h2>1,000벌을 팔고 나면 무엇이 남을까요?</h2></div>
+<p>유선님은 “저 정도에 12만 정도는 얼마 정도 벌어야 돼요, 보통?”이라고 물으셨습니다. 팔로워가 12만 명까지 빠르게 늘었는데도 매번 소개할 옷을 새로 찾고 촬영해야 한다면, 지금의 수입을 얼마나 오래 유지할 수 있을지 걱정되실 겁니다.</p>
+<p>유선님이 소개한 옷이 1,000벌 팔렸다고 가정해 보겠습니다. 이번 달 수입만 놓고 보면 직접 제작하는 것보다 쿠팡에서 잘 고른 옷을 소개하는 편이 더 나을 수도 있습니다. 제가 유선님과 함께 생각해 보고 싶은 건 <strong class="hl-blue">1,001번째 옷은 무엇이 팔아줄까</strong> 하는 점입니다.</p><figure class="yu legacy"><figcaption>같은 1,000벌을 판매한 두 경우</figcaption><div class="paths"><div class="path"><strong>쿠팡에서 고른 옷</strong><div><b>이번 판매</b><span>제휴 수수료를 받습니다.</span></div><div><b>구매 후기</b><span>판매자의 상품 페이지에 쌓입니다.</span></div><div><b>다른 색을 사고 싶을 때</b><span>고객이 쿠팡 주문 내역에서 다시 사면 유선님 링크를 거치지 않습니다.</span></div><div><b>다음 시즌</b><span>판매자가 재입고할지 기다리거나 비슷한 옷을 다시 찾습니다.</span></div></div><div class="path"><strong>커넘에서 만든 옷</strong><div><b>이번 판매</b><span>판매액이 제작·판매 비용을 넘겨야 이익이 납니다.</span></div><div><b>구매 후기</b><span>커넘에서 다음 고객의 구매를 돕습니다.</span></div><div><b>다른 색을 사고 싶을 때</b><span>고객이 커넘에서 다시 주문하면 새 영상 없이도 매출이 생깁니다.</span></div><div><b>다음 시즌</b><span>잘 팔린 핏은 살리고, 후기에 나온 기장 문제는 고쳐 다시 선보일 수 있습니다.</span></div></div></div><small>판매 수량은 비교를 위한 가정입니다.</small></figure><p>제휴로 좋은 옷을 소개해도 유선님의 안목에 대한 신뢰는 쌓입니다. 차이는 옷을 한 번 사본 사람이 <strong class="hl-blue">다음에 그 옷을 다시 사고 싶을 때 어디로 가느냐</strong>입니다.</p>
+<h3>이미 잘 파는 사람들은 왜 자기 브랜드를 만들까요?</h3>
+<p>수십만 팔로워를 보유한 인플루언서라면 광고 한 편으로 수입을 올릴 수 있습니다. 한 달에 공동구매로 억대 매출을 내는 사람이라면 다음 달에도 잘 팔릴 상품을 골라 소개할 수 있겠죠. 여러 브랜드를 키워온 컨설팅 회사나 대행사에는 다음 프로젝트를 맡는 편이 당장 돈을 벌기에 더 유리할 수 있습니다.</p>
+<p>그런데도 직접 브랜드를 만드는 사람들이 있습니다. 공구가 끝나고 석 달이 지난 뒤에 고객이 “지난번에 산 바지, 검정도 하나 사야겠다”라고 생각하는 순간을 한번 떠올려 보세요. 처음 바지를 소개한 사람은 다시 촬영하지 않았고, 광고를 맡았던 대행사도 새 캠페인을 열지 않았습니다. <strong class="hl-blue">그런데 그 바지를 판매한 브랜드에는 주문이 한 건 더 들어옵니다.</strong></p>
+<p>그 브랜드는 첫 판매에서 배운 내용을 다음 제품에도 활용할 수 있습니다. 어떤 사이즈가 먼저 품절됐는지, 기장을 줄여 입었다는 후기가 얼마나 많았는지, 어떤 색을 다시 찾았는지 알게 됩니다. 그 경험을 다음 바지에 반영하면 첫 제품을 살 때 수선을 맡겨야 했던 고객에게 이번에는 짧은 기장을 보여줄 수 있습니다.</p>
+<p>대행사는 프로젝트가 끝나면 성공 사례를 들고 다음 의뢰인을 만납니다. 그 일을 맡긴 브랜드는 지난번에 산 고객에게 다음 상품을 선보입니다. 직접 브랜드를 만든다는 건 <strong class="hl-blue">그동안 여러 회사의 매출을 키우는 데 쓴 실력으로 내 브랜드를 다시 찾는 고객을 늘려가는 선택</strong>입니다.</p>
+<p>물론 그 기회를 얻기 위해 포기하는 것도 있습니다. 샘플을 몇 번씩 고치는 동안 받을 수 있었던 광고를 놓칠 수 있고, 잘 팔았던 남의 제품과 비슷한 수량을 만들었다가 재고만 남을 수도 있습니다. 팔로워가 많아도 브랜드의 성공을 장담하기 어려운 이유가 여기에 있습니다. <strong class="hl-blue">다시 사게 만드는 건 고객이 직접 몇 달을 입어본 경험</strong>입니다.</p>
+<p>제가 커넘의 가능성을 본 건 두 번째 구매 때문입니다. 유선님에게는 이미 직접 만들어 판매한 옷이 있고, 그 옷을 입어본 뒤 다른 색까지 다시 산 고객도 있습니다. 유선님이 다른 쇼핑몰에서 입을 옷을 찾으며 겪은 어려움부터 살펴보겠습니다.</p>
 </div></section>
 <section id="c2" class="band sec"><aside class="side"><div class="sticky"><div class="bigno">02</div><div class="eyebrow">Chapter</div></div></aside><div class="in chapter"><div class="shead"><h2>유선님이 입으려고 만든 옷을 고객이 기다리는 이유</h2></div>
+<blockquote class="qt">ZVZO, 지그재그, 에이블리, 29CM 등 판매 커미션 받는 수익화는 66사이즈는 맞는 사이즈가 진짜 없어요. 제가 또 키가 작으니까 한정적, 판매 금액이 높아서 그런지 수익화로는 어렵더라고요. 반면 커넘에서 제가 입으려고 만든 제품들이 릴스에서 반응도 좋고, 판매로도 자연스럽게 연결되더라구요</blockquote>
 <p>장유선님의 <a class="lk" href="https://www.instagram.com/p/DaDaTKvATDw/c/18096080378194216/" target="_blank" rel="noopener">강릉 여행 게시물<i aria-hidden="true">↗</i></a>에서 한 팔로워가 가방 정보를 요청했습니다. 이분은 유선님이 입은 티셔츠와 스커트를 이미 구매한 분이었습니다.</p>
 <blockquote class="qt">저도 가방정보도 궁금해요. 티랑 스커트는 구매완료😍</blockquote>
 <p>티셔츠와 스커트를 고를 때는 체형이 비슷한 유선님의 착용 모습이 도움이 됐을 겁니다. 그런데 가방까지 궁금해진 이유는 체형만으로 설명하기 어렵습니다. <strong class="hl-blue">내가 입어도 괜찮을지 판단할 수 있고, 저렇게 한 벌을 갖춰 입어보고 싶다는 마음까지 든다는 것</strong>이 유선님의 강점입니다.</p>
 <p>또 다른 팔로워는 <a class="lk" href="https://www.instagram.com/p/DZuc-hnAS2y/c/17887263834583159/" target="_blank" rel="noopener">상의와 체크 스커트의 커넘 입고 여부<i aria-hidden="true">↗</i></a>를 물었습니다. 같은 계정은 이후 <a class="lk" href="https://www.instagram.com/p/Da29hANAdK7/c/18048928487577573/" target="_blank" rel="noopener">다른 게시물<i aria-hidden="true">↗</i></a>에서 유선님이 입은 옷과 같은 제품을 찾으려고 여러 곳을 알아봤지만 찾지 못했고, 커넘에서 만든 제품일 것 같아 기다렸다는 댓글을 남겼습니다.</p>
 <p>커넘의 <a class="lk" href="https://curnum.co.kr/product/detail.html?product_no=8517" target="_blank" rel="noopener">썸머 카프리 바이커 팬츠 구매평<i aria-hidden="true">↗</i></a>에는 이런 관심이 실제 구매로 이어질 때 고객이 어떤 고민을 하는지 잘 드러납니다. 이 고객은 바지가 마음에 들면서도 자신의 체형 때문에 오랫동안 구매를 미뤘습니다.</p>
 <blockquote class="qt">이런스타일 바지는 입고는 싶지만 체형때문에 늘 고민만했는데 사장님 믿고 구매했어요! 솔직히 가격대가 좀 있긴한데 빨리사서 많이 입을걸 요부분이 아쉬울 정도로 만족스럽습니다.</blockquote>
-<p>유선님은 자라에서 입어본 옷의 소매가 좁아 원하는 핏이 나오지 않으면 그 옷을 내려놓은 이유까지 설명합니다. 직접 제작한 5부 바지에서는 뒷모습이 어떻게 보일지 고려해 주머니 모양을 정한 이유를 보여주셨습니다. 다른 쇼핑몰에서 옷을 고를 때 유선님을 가장 힘들게 했던 경험이 커넘에서는 <strong class="hl-blue">고객이 입고 싶지만 살 수 없었던 옷의 어느 부분을 바꿔야 하는지</strong> 알려줍니다.</p><h3>나를 믿고 산 분이 실망하면 어떡하죠?</h3><blockquote class="qt">그 옷이 마음에 안 들 수도 있잖아요.</blockquote><p>유선님이 걱정하신 장면입니다. 그동안은 입어보고 마음에 들지 않는 옷을 내려놓으면 됐지만, 직접 만든 옷은 나를 믿고 산 사람이 실망할 수도 있고 그분의 환불 요청까지 내 DM으로 옵니다. 커넘을 드러내면 앞으로 다른 브랜드 옷은 소개하기 어려워질 것 같다고도 하셨습니다.</p><p>자라에서 소매가 좁아 옷을 내려놓은 이유를 알려주셨던 것처럼, 커넘 옷에서도 유선님이 끝까지 아쉬웠던 부분을 보여주세요. 예를 들어 카프리 팬츠라면 유선님과 키가 같아도 다리 길이에 따라 바지 끝이 종아리 어디에 오는지 달라집니다. <strong class="hl-blue">어떤 분은 이 옷을 건너뛰는 게 좋을지까지 알려주는 것</strong>이 다른 브랜드를 소개할 때도, 커넘을 소개할 때도 지킬 수 있는 기준입니다.</p><p>유선님이 직접 답할 질문은 “입어보니 어디가 불편했어요?”입니다. “사이즈 교환은 어디서 해요?”라는 질문은 커넘 주문 내역에서 바로 처리할 수 있도록 언니와 담당 창구를 정해두세요. 그래야 판매가 늘어날 때마다 유선님의 상담 시간까지 늘어나는 일을 줄일 수 있습니다.</p>
+<p>유선님은 자라에서 입어본 옷의 소매가 좁아 원하는 핏이 나오지 않으면 그 옷을 내려놓은 이유까지 설명합니다. 직접 제작한 5부 바지에서는 뒷모습이 어떻게 보일지 고려해 주머니 모양을 정한 이유를 보여주셨습니다. 다른 쇼핑몰에서 옷을 고를 때 유선님을 가장 힘들게 했던 경험이 커넘에서는 <strong class="hl-blue">고객이 입고 싶지만 살 수 없었던 옷의 어느 부분을 바꿔야 하는지</strong> 알려줍니다.</p><h3>나를 믿고 산 분이 실망하면 어떡하죠?</h3><blockquote class="qt">그 옷이 마음에 안 들 수도 있잖아요.</blockquote><p>유선님이 걱정하신 장면입니다. 그동안은 입어보고 마음에 들지 않는 옷을 내려놓으면 됐지만, 직접 만든 옷은 나를 믿고 산 사람이 실망할 수도 있고 그분의 환불 요청까지 내 DM으로 옵니다. 커넘을 드러내면 앞으로 다른 브랜드 옷은 소개하기 어려워질 것 같다고도 하셨습니다.</p><p>자라에서 소매가 좁아 옷을 내려놓은 이유를 알려주셨던 것처럼, 커넘 옷에서도 유선님이 끝까지 아쉬웠던 부분을 보여주세요. 예를 들어 카프리 팬츠라면 유선님과 키가 같아도 다리 길이에 따라 바지 끝이 종아리 어디에 오는지 달라집니다. <strong class="hl-blue">어떤 분은 이 옷을 건너뛰는 게 좋을지까지 알려주는 것</strong>이 다른 브랜드를 소개할 때도, 커넘을 소개할 때도 지킬 수 있는 기준입니다.</p><p>유선님이 직접 답할 질문은 “입어보니 어디가 불편했어요?”입니다. “사이즈 교환은 어디서 해요?”라는 질문은 커넘 주문 내역에서 바로 처리할 수 있도록 교환·환불 창구를 안내해 주세요. 그래야 판매가 늘어날 때마다 유선님의 상담 시간까지 늘어나는 일을 줄일 수 있습니다.</p>
 </div></section>
 <section id="c3" class="band sec"><aside class="side"><div class="sticky"><div class="bigno">03</div><div class="eyebrow">Chapter</div></div></aside><div class="in chapter"><div class="shead"><h2>수익화 모델별 비교</h2></div>
-<p>광고에서는 브랜드가 유선님의 영향력에 돈을 냅니다. 제휴에서는 주문을 이끈 대가로 수수료를 받습니다. 커넘에서는 고객이 유선님이 만든 옷을 사기 위해 지갑을 엽니다.</p><p>유선님이 걱정하셨던 두 가지를 중심으로 비교해 봤습니다. <strong class="hl-blue">처음에 얼마나 많은 돈과 시간을 들여야 하는지, 다음 수입을 얻으려면 매번 새 콘텐츠가 필요한지</strong>입니다.</p><div class="tw"><table class="models stack"><thead><tr><th scope="col">수익 모델</th><th scope="col">기존 팬과의 연결</th><th scope="col">시작할 때 부담</th><th scope="col">새 콘텐츠 의존도</th><th scope="col">장기적으로 남는 것</th></tr></thead><tbody><tr><td data-l="수익 모델">쿠팡 파트너스</td><td data-l="기존 팬과의 연결">구매 실적 있음</td><td data-l="시작할 때 부담">낮음</td><td data-l="새 콘텐츠 의존도">높음</td><td data-l="장기적으로 남는 것">추천에 대한 신뢰</td></tr><tr><td data-l="수익 모델">브랜드 광고</td><td data-l="기존 팬과의 연결">제품에 따라 다름</td><td data-l="시작할 때 부담">낮음</td><td data-l="새 콘텐츠 의존도">높음</td><td data-l="장기적으로 남는 것">광고 실적과 거래처</td></tr><tr><td data-l="수익 모델">공동구매</td><td data-l="기존 팬과의 연결">제품에 따라 다름</td><td data-l="시작할 때 부담">계약에 따라 다름</td><td data-l="새 콘텐츠 의존도">높음</td><td data-l="장기적으로 남는 것">판매 실적</td></tr><tr><td data-l="수익 모델">브랜드 공동 기획</td><td data-l="기존 팬과의 연결">핏·스타일 관심층</td><td data-l="시작할 때 부담">샘플 제작·협의</td><td data-l="새 콘텐츠 의존도">계약에 따라 다름</td><td data-l="장기적으로 남는 것">기획 실적·재판매 권리</td></tr><tr><td data-l="수익 모델">쿠팡 파트너스 강의</td><td data-l="기존 팬과의 연결">수강 수요 미확인</td><td data-l="시작할 때 부담">강의 제작·모객</td><td data-l="새 콘텐츠 의존도">중간~높음</td><td data-l="장기적으로 남는 것">강의와 수강 고객</td></tr><tr><td data-l="수익 모델">커넘 자체 제작</td><td data-l="기존 팬과의 연결">구매·재구매 사례</td><td data-l="시작할 때 부담">제작비·재고</td><td data-l="새 콘텐츠 의존도">낮출 여지 있음</td><td data-l="장기적으로 남는 것">상품·구매 고객·후기</td></tr></tbody></table></div><p class="ynote">현재까지의 구매 사례와 각 방식의 일반적인 업무를 바탕으로 비교했습니다. 공동 기획한 상품을 다시 판매할 권리와 추가 정산 여부는 계약에 따라 달라집니다.</p>
-<p>쿠팡 파트너스의 가장 큰 장점은 판매가 부진해도 유선님이 남은 옷을 떠안지 않는다는 점입니다. 그만큼 수입을 늘릴 방법도 제한됩니다. 잘 팔리던 상품이 품절돼도 유선님이 직접 재입고를 결정할 수 없고, 같은 정산 조건에서는 더 많은 구매가 일어나야 수입이 늘어납니다.</p>
-<p>브랜드 협업에서도 <strong class="hl-blue">처음 소개한 옷이 다음 시즌에 다시 팔릴 때 유선님에게 어떤 수입이 남는가</strong>가 중요합니다. 같은 바지를 공동 기획해도 최초 촬영비만 받는 계약과 추가 생산분까지 판매 수수료를 받는 계약은 두 번째 판매부터 차이가 납니다.</p>
+<p>광고에서는 브랜드가 유선님의 영향력에 돈을 냅니다. 제휴에서는 주문을 이끈 대가로 수수료를 받습니다. 커넘에서는 고객이 유선님이 만든 옷을 사기 위해 지갑을 엽니다.</p><p>유선님이 걱정하셨던 두 가지를 중심으로 비교해 봤습니다. <strong class="hl-blue">처음에 얼마나 많은 돈과 시간을 들여야 하는지, 다음 수입을 얻으려면 매번 새 콘텐츠가 필요한지</strong>입니다.</p><div class="tw"><table class="models stack"><thead><tr><th scope="col">수익 모델</th><th scope="col">기존 팬과의 연결</th><th scope="col">시작할 때 부담</th><th scope="col">새 콘텐츠 의존도</th><th scope="col">장기적으로 남는 것</th></tr></thead><tbody><tr><td data-l="수익 모델">쿠팡 파트너스</td><td data-l="기존 팬과의 연결">구매 실적 있음</td><td data-l="시작할 때 부담">낮음</td><td data-l="새 콘텐츠 의존도">높음</td><td data-l="장기적으로 남는 것">추천에 대한 신뢰</td></tr><tr><td data-l="수익 모델">브랜드 광고</td><td data-l="기존 팬과의 연결">제품에 따라 다름</td><td data-l="시작할 때 부담">낮음</td><td data-l="새 콘텐츠 의존도">높음</td><td data-l="장기적으로 남는 것">광고 실적과 거래처</td></tr><tr><td data-l="수익 모델">공동구매</td><td data-l="기존 팬과의 연결">제품에 따라 다름</td><td data-l="시작할 때 부담">계약에 따라 다름</td><td data-l="새 콘텐츠 의존도">높음</td><td data-l="장기적으로 남는 것">판매 실적</td></tr><tr><td data-l="수익 모델">브랜드 공동 기획</td><td data-l="기존 팬과의 연결">핏·스타일 관심층</td><td data-l="시작할 때 부담">샘플 제작·협의</td><td data-l="새 콘텐츠 의존도">계약에 따라 다름</td><td data-l="장기적으로 남는 것">상품 기획 경험</td></tr><tr><td data-l="수익 모델">쿠팡 파트너스 강의</td><td data-l="기존 팬과의 연결">수강 수요 미확인</td><td data-l="시작할 때 부담">강의 제작·모객</td><td data-l="새 콘텐츠 의존도">중간~높음</td><td data-l="장기적으로 남는 것">강의와 수강 고객</td></tr><tr><td data-l="수익 모델">커넘 자체 제작</td><td data-l="기존 팬과의 연결">구매·재구매 사례</td><td data-l="시작할 때 부담">제작비·재고</td><td data-l="새 콘텐츠 의존도">낮출 여지 있음</td><td data-l="장기적으로 남는 것">상품·구매 고객·후기</td></tr></tbody></table></div><p class="ynote">시작할 때의 부담에는 제작비와 준비 시간을 함께 고려했습니다. 새 콘텐츠 의존도는 다음 판매를 위해 유선님이 새로 촬영하고 소개해야 하는 정도를 뜻합니다.</p>
+<p>쿠팡 파트너스의 가장 큰 장점은 판매가 부진해도 유선님이 남은 옷을 떠안지 않는다는 점입니다. 그만큼 수입을 늘릴 방법도 제한됩니다. 잘 팔리던 상품이 품절돼도 유선님이 직접 재입고를 결정할 수 없고, 수수료율이 같다면 더 많은 구매가 일어나야 수입이 늘어납니다.</p>
 <p>쿠팡에서 옷을 잘 고르는 방법에 관심이 있는 사람과 제휴 링크로 돈을 버는 방법을 배우기 위해 수강료를 지불할 사람은 다릅니다. 현재 확인된 구매 행동은 전자에 집중돼 있습니다. 강의를 먼저 제작하면 새로운 수강 고객을 모집하고 교육과 질문 응대까지 맡아야 하므로, 당장은 기존 구매 고객에게 다시 판매할 수 있는 일을 우선 권합니다.</p>
 </div></section>
 <section id="c4" class="band sec"><aside class="side"><div class="sticky"><div class="bigno">04</div><div class="eyebrow">Chapter</div></div></aside><div class="in chapter"><div class="shead"><h2>커넘을 통해 만들어갈 수익 구조</h2></div>
@@ -467,16 +480,9 @@ h3 .stepn{display:block;font-size:12px;letter-spacing:.12em;color:var(--sub);fon
 <h3><span class="stepn">STEP 1</span>커넘 제작 상품을 다시 찾는 경로</h3>
 <figure class="shot p"><img src="assets/s_linktree.jpg" alt="상담 당시 유선님 프로필에서 연결된 상품 링크 목록 상단" loading="lazy"><figcaption><b>기존 프로필 링크</b> · 확인 당시 전체 47개 중 쿠팡 상품이 40개였고 커넘으로 연결되는 두 상품은 17번째와 18번째에 있었습니다. 두 상품의 링크명에서는 커넘이라는 브랜드를 확인하기 어려웠습니다.</figcaption></figure>
 <div class="stage-box"><dl><dt>할 일</dt><dd>프로필 링크 상단에 ‘커넘 제작 상품’을 고정하고 영상과 자사몰에서 같은 상품명을 사용합니다.</dd><dt class="done">완료 기준</dt><dd class="done">기존 구매자가 유선님에게 다시 문의하지 않고도 같은 옷의 다른 색상을 주문하거나 재입고 알림을 신청할 수 있습니다.</dd></dl></div>
-<h3><span class="stepn">STEP 2</span>유선님의 기여가 다음 판매에서도 수입으로 이어지는 조건</h3>
-<p>실제 구매평에서 확인한 건 세 가지 색상을 샀다는 사실입니다. 정산 방식을 비교하기 위해 처음에는 유선님 링크로 그레이 한 장을 사고, 나중에는 커넘에 직접 들어와 아이보리와 블랙 두 장을 함께 샀다고 가정하겠습니다.</p>
-<p><strong class="hl-blue">지금은 급여 외에 별도 판매 보상이 없습니다. 개인 링크로 들어온 주문에만 수수료를 지급하기로 하면 이 두 번째 주문은 유선님의 정산에서 빠집니다.</strong> 함께 기획한 상품의 판매 실적을 기준으로 정하면 자사몰에서 바로 일어난 재구매도 보상에 포함할 수 있습니다. 유선님이 앞으로 상품 기획까지 맡는다면 어느 상품의 어느 판매분까지 함께 나눌지 먼저 정하는 이유입니다.</p>
-
-<figure class="yu calc now"><figcaption>같은 세 장 중 몇 장이 정산될까요?</figcaption>
-<div class="switch" role="group" aria-label="정산 방식 예시 선택"><button type="button" aria-pressed="true">현재</button><button type="button" aria-pressed="false">개인 링크</button><button type="button" aria-pressed="false">기획 상품</button></div>
-<div class="items"><div><i></i>그레이<small>제외</small></div><div><i></i>아이보리<small>제외</small></div><div><i></i>블랙<small>제외</small></div></div>
-<output aria-live="polite">판매에 따른 추가 정산은 없습니다.</output>
-<small>현재 0장 · 개인 링크 1장 · 기획 상품 3장<br>개인 링크와 기획 상품은 협의 전 예시입니다.</small></figure>
-<div class="stage-box"><dl><dt>할 일</dt><dd>언니와 함께 기존 제작 상품 한 가지를 골라 첫 판매와 재판매 중 어디까지 유선님의 보상에 포함할지 정합니다.</dd><dt class="done">완료 기준</dt><dd class="done">그레이를 산 고객이 커넘에서 아이보리와 블랙을 직접 주문했을 때, 두 분이 그 주문의 정산 여부에 같은 답을 할 수 있습니다.</dd></dl></div>
+<h3><span class="stepn">STEP 2</span>첫 구매가 다음 주문으로 이어진 이유 찾기</h3><p>그레이를 입어본 뒤 아이보리와 블랙까지 구매한 고객에게 한 가지를 여쭤볼 수 있다면 저는 이렇게 묻겠습니다. <strong class="hl-blue">“처음 그레이를 고르실 때는 뭘 보고 사셨어요? 입어보신 뒤에는 어떤 점 때문에 두 색을 더 사셨어요?”</strong></p>
+<p>처음에는 유선님이 입은 모습을 보고 샀어도 다시 산 이유는 다를 수 있습니다. 가령 여러 번 빨아도 목이 늘어나지 않아 두 장을 더 샀다면, 다음 판매에서 보여줄 장면은 세탁 전후의 목선입니다. 다음 생산 때도 그대로 지켜야 할 부분이고요.</p><div class="stage-box"><dl><dt>할 일</dt><dd>커넘의 추가 구매 후기와 재입고 문의에서 고객이 다시 찾은 이유를 한 가지 고릅니다. 이유가 적혀 있지 않다면 다음 재구매 고객에게 직접 여쭤보세요.</dd><dt class="done">완료 기준</dt><dd class="done">다음에 같은 옷을 만들 때 꼭 유지할 부분과, 그 장점을 처음 사는 고객에게 보여줄 방법을 한 가지씩 정합니다.</dd></dl></div><div class="closing"><p>12만 팔로워가 있으니 얼마를 벌어야 하느냐고 물으셨지요. 앞으로 1년 동안 유선님이 매달 매출과 함께 살펴보셨으면 하는 숫자가 하나 있습니다. <strong class="hl-blue">지난달까지 커넘에서 옷을 산 분들 중 이번 달에 다시 주문한 분은 몇 명일까요?</strong></p>
+<p>유선님이 영상을 올리지 않은 주에도 지난번에 산 옷이 마음에 들어 커넘을 다시 찾는 분들이 늘어난다면, 오늘 찍은 영상이 다음 달의 부담을 조금씩 덜어주고 있다는 뜻입니다. 그게 제가 유선님께 커넘을 키워보시라고 권한 이유입니다.</p></div>
 </div></section>
 <div class="fb-wrap"><div class="side"><div class="eyebrow">Feedback</div></div><section class="feedback" aria-labelledby="feedback-title">
 <h2 id="feedback-title">후기를 부탁드릴게요</h2><p class="feedback-lead">컨설팅 전에는 무엇이 가장 막막했고, 지금은 어떤 결정이 가장 선명해졌나요? 기억에 남은 판단과 앞으로 달라질 행동을 함께 남겨 주세요.</p>
@@ -503,21 +509,12 @@ const lb=document.querySelector('dialog.lb'),li=lb.querySelector('img'),lp=lb.qu
 document.addEventListener('click',e=>{const im=e.target.closest('figure.shot img');if(!im)return;li.src=im.currentSrc||im.src;li.alt=im.alt;lp.innerHTML=im.closest('figure').querySelector('figcaption')?.innerHTML||'';lb.querySelector('.lbw').scrollTop=0;lb.showModal()});
 lb.querySelector('button').onclick=()=>lb.close();lb.addEventListener('click',e=>{if(e.target===lb||e.target.classList.contains('lbw'))lb.close()});
 }
-
 {
- const box=document.querySelector('.calc'), buttons=box.querySelectorAll('button');
- buttons.forEach((btn,index)=>btn.addEventListener('click',()=>{
-   box.classList.toggle('now',index===0);box.classList.toggle('all',index===2);
-   buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(index===i)));
-   box.querySelectorAll('.items small').forEach((s,i)=>s.textContent=(index===2||(index===1&&!i))?'포함':'제외');
-   box.querySelector('output').textContent=index===0?'판매에 따른 추가 정산은 없습니다.':index===2?'커넘에서 다시 산 두 장까지 총 세 장이 정산 대상입니다.':'링크로 산 첫 주문 한 장만 정산 대상입니다.';
- }));
  if('IntersectionObserver' in window){
   const watch=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');watch.unobserve(e.target)}}),{threshold:.32});
   document.querySelectorAll('.yu').forEach(el=>watch.observe(el));
  }
 }
-
 /* 후기 — 다른 컨설팅 후 리포트와 같은 수집 경로, 출처만 분리 */
 (function(){
   var text=document.getElementById('feedbackText'),use=document.getElementById('feedbackUse'),btn=document.getElementById('feedbackSubmit'),status=document.getElementById('feedbackStatus');
